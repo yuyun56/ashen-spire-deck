@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ashen Spire — a roguelike deckbuilder</title>
+<meta name="description" content="Climb a burning spire one card at a time. Draft a deck, read enemy intents, and face the Ashen Warden.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="backdrop" aria-hidden="true">
+    <div class="moon"></div>
+    <svg class="spire-art" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="tower" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a1b2e"/><stop offset="1" stop-color="#0d0812"/>
+        </linearGradient>
+      </defs>
+      <polygon points="560,800 640,168 720,800" fill="url(#tower)" opacity="0.85"/>
+      <polygon points="470,800 560,330 640,800" fill="#170e1e" opacity="0.9"/>
+      <polygon points="640,800 730,300 830,800" fill="#140b1a" opacity="0.9"/>
+      <polygon points="0,800 0,620 220,540 430,640 640,580 900,660 1100,560 1280,640 1280,800" fill="#0a0610"/>
+      <g fill="#ffb35c">
+        <rect x="628" y="280" width="7" height="12" rx="3"/><rect x="648" y="350" width="6" height="10" rx="3"/>
+        <rect x="618" y="440" width="6" height="10" rx="3"/><rect x="656" y="525" width="7" height="12" rx="3"/>
+        <rect x="600" y="595" width="6" height="10" rx="3"/><rect x="545" y="470" width="5" height="9" rx="2"/>
+        <rect x="742" y="450" width="5" height="9" rx="2"/>
+      </g>
+      <polygon points="640,138 629,172 651,172" fill="#ff7a3c"/>
+    </svg>
+    <div id="embers" aria-hidden="true"></div>
+  </div>
+
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">▲</span> ASHEN&nbsp;SPIRE</div>
+    <div id="run-stats" class="run-stats"></div>
+    <div class="top-actions">
+      <button id="btn-deck" class="chip-btn" type="button" title="View deck (D)">Deck <span id="deck-count">0</span></button>
+      <button id="btn-help" class="chip-btn" type="button" title="How to play (H)">?</button>
+      <button id="btn-sound" class="chip-btn" type="button" title="Toggle sound">Sound on</button>
+    </div>
+  </header>
+
+  <main id="stage"></main>
+  <div id="floaters" aria-hidden="true"></div>
+  <div id="toast" role="status"></div>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card">
+      <button id="overlay-close" type="button" aria-label="Close">✕</button>
+      <div id="overlay-body"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
